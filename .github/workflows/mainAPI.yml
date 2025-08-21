@@ -1,0 +1,49 @@
+name: RunAPITest
+
+#Triger / Kapan Action-nya jalan
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  automation-JUnit:
+    runs-on: ubuntu-latest  # windows-latest, macos-latest, ubuntu-18.04,
+
+    steps:
+      - uses: actions/checkout@v3  # Checkout the repository
+
+      - name: Set up JDK 24
+        uses: actions/setup-java@v4.0.0
+        with:
+          java-version: '24'
+          distribution: 'temurin'
+
+      - name: Build with Gradle
+        run: |
+          chmod +x gradlew  # Make gradlew executable
+#          ./gradlew build   # Run the build task before tests
+
+      - name: Run Tests
+        run: ./gradlew runUserApiTest  # Run tests after the build step
+
+      - name: Archive test results
+        uses: actions/upload-artifact@v4.3.0
+        if: always() #always() # success() , failure(), canceled()
+        with:
+          name: API reports
+          path: build/reports/tests/runUserApiTest  # Path to test reports
+
+       # Deploy to GitHub Pages
+      # - name: Deploy to GitHub Pages
+      #   if: always()
+      #   uses: peaceiris/actions-gh-pages@v4.0.0
+      #   with:
+      #     personal_token: ${{ secrets.GITHUB_TOKEN }}
+      #     publish_dir: build/reports/tests/test
