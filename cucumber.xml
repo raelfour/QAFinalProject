@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="34.836" tests="7" skipped="0" failures="0" errors="0">
+<testcase classname="Demoblaze Login and E-commerce Testing" name="Successful login with valid credentials" time="10.32">
+<system-out><![CDATA[
+Given I am on the demoblaze homepage........................................passed
+When I click on the login link..............................................passed
+And I enter username "Normal_Username"......................................passed
+And I enter password "P@ssw0rd".............................................passed
+And I click on the login button.............................................passed
+Then I should be logged in successfully.....................................passed
+And I should see "Welcome Normal_Username" message..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Demoblaze Login and E-commerce Testing" name="User can view products on homepage" time="0.976">
+<system-out><![CDATA[
+Given I am on the demoblaze homepage........................................passed
+Then I should see product categories........................................passed
+And I should see products displayed.........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Demoblaze Login and E-commerce Testing" name="User can navigate to different product categories" time="7.021">
+<system-out><![CDATA[
+Given I am on the demoblaze homepage........................................passed
+When I click on "Phones" category...........................................passed
+Then I should see "phone" products displayed................................passed
+When I click on "Laptops" category..........................................passed
+Then I should see "laptop" products displayed...............................passed
+When I click on "Monitors" category.........................................passed
+Then I should see "monitor" products displayed..............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Demoblaze Login and E-commerce Testing" name="User can add product to cart after login" time="5.101">
+<system-out><![CDATA[
+Given I am on the demoblaze homepage........................................passed
+When I click on the login link..............................................passed
+And I enter username "Normal_Username"......................................passed
+And I enter password "P@ssw0rd".............................................passed
+And I click on the login button.............................................passed
+And I should be logged in successfully......................................passed
+And I click on "Phones" category............................................passed
+And I click on the first product............................................passed
+And I click on "Add to cart" button.........................................passed
+Then I should see "Product added" confirmation..............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Demoblaze Login and E-commerce Testing" name="User can logout successfully after login" time="2.232">
+<system-out><![CDATA[
+Given I am on the demoblaze homepage........................................passed
+When I click on the login link..............................................passed
+And I enter username "Normal_Username"......................................passed
+And I enter password "P@ssw0rd".............................................passed
+And I click on the login button.............................................passed
+And I should be logged in successfully......................................passed
+And I click on logout.......................................................passed
+Then I should be logged out successfully....................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Demoblaze Login and E-commerce Testing" name="Login with invalid credentials should fail" time="2.047">
+<system-out><![CDATA[
+Given I am on the demoblaze homepage........................................passed
+When I click on the login link..............................................passed
+And I enter username "invalid_userr"........................................passed
+And I enter password "wrong_password".......................................passed
+And I click on the login button.............................................passed
+Then I should see "User does not exist." error message......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Demoblaze Login and E-commerce Testing" name="Complete end-to-end purchase flow" time="6.667">
+<system-out><![CDATA[
+Given I am on the demoblaze homepage........................................passed
+When I click on the login link..............................................passed
+And I enter username "Normal_Username"......................................passed
+And I enter password "P@ssw0rd".............................................passed
+And I click on the login button.............................................passed
+And I should be logged in successfully......................................passed
+And I click on "Phones" category............................................passed
+And I click on the first product............................................passed
+And I click on "Add to cart" button.........................................passed
+And I should see "Product added" confirmation...............................passed
+And I navigate to cart......................................................passed
+And I should see the product in cart........................................passed
+And I click on "Place Order" button.........................................passed
+And I fill the order form with following details:...........................passed
+And I click on "Purchase" button............................................passed
+Then I should see "Thank you for your purchase!" confirmation...............passed
+And I should see order details..............................................passed
+]]></system-out>
+</testcase>
+</testsuite>
