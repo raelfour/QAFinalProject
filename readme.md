@@ -2,7 +2,7 @@
 
 ## 📋 Project Overview
 
-This is an automated testing framework built with **Cucumber**, **Selenium WebDriver**, and **Java** using **Gradle** build system. The framework tests the login functionality of [SauceDemo](https://www.saucedemo.com/) application using the **Page Object Model (POM)** design pattern.
+This is an automated API and Web testing framework built with **RestAssured** **Cucumber**, **Selenium WebDriver**, and **Java** using **Gradle** build system. The framework tests API from [dummyapi](https://dummyapi.io/) and the login and checkout functionality of [SauceDemo](https://www.demoblaze.com/) application using the **Page Object Model (POM)** design pattern.
 
 ## 🛠 Technology Stack
 
@@ -13,6 +13,7 @@ This is an automated testing framework built with **Cucumber**, **Selenium WebDr
 - **JUnit**: 5.10.0
 - **WebDriverManager**: 5.5.3 
 - **AssertJ**: 3.24.2
+- **RestAssured**: 5.4.0
 
 ## 🚀 Getting Started
 
@@ -20,7 +21,7 @@ This is an automated testing framework built with **Cucumber**, **Selenium WebDr
 
 1. **Java 24** - Install from [Oracle](https://www.oracle.com/java/technologies/downloads/) or [OpenJDK](https://openjdk.org/)
 2. **IntelliJ IDEA**
-3. **Firefox Browser** (default)
+3. **Chrome Browser** (default)
 
 ### Setup Instructions
 
@@ -44,17 +45,28 @@ This is an automated testing framework built with **Cucumber**, **Selenium WebDr
 ./gradlew test
 ```
 
+#### Run API tests:
+```bash
+./gradlew runUserApiTest
+```
+
+#### Run Web tests:
+
+```bash
+./gradlew WebTest
+```
+
 ```bash
 ./gradlew cucumberTest
 ```
 
 #### Run with different browsers:
 ```bash
-# Firefox (default)
+# Chrome (default)
 ./gradlew cucumberTest
 
 # Chrome
-./gradlew cucumberTest -Dbrowser=chrome
+./gradlew cucumberTest -Dbrowser=firefox
 ```
 
 #### Run in headless mode:
@@ -65,38 +77,58 @@ This is an automated testing framework built with **Cucumber**, **Selenium WebDr
 ### IDE Options
 
 #### Run from IntelliJ IDEA:
-1. **Run all tests**: Right-click on `TestRunner.java` → Run 'TestRunner'
-2. **Run specific feature**: Right-click on `login.feature` → Run Feature
+1. **Run API test**: Right-click on `UserApiTest.java` → Run 'UserApiTest'
+2. **Run Web test**: Right-click on `TestRunner.java` → Run 'TestRunner'
+3. **Run specific feature**: Right-click on `login.feature` → Run Feature
 
 ## 📊 Test Reports
 
 After running tests, reports are generated in:
-- **HTML Report**: `build/cucumber-reports/html-report/index.html`
+- **Web HTML Report**: `build/cucumber-reports/html-report/index.html`
+- **API HTML Report**: `build/reports/tests/runUserApiTest/index.html`
 
 ## 🎯 Test Coverage
 
-### Test Scenarios Covered:
+### Web Test Scenarios Covered:
 
 #### ✅ Positive Test Cases:
-- **Successful login** with valid credentials (standard_user/secret_sauce)
-- **Successful logout** after login
+- **Successful login** with valid credentials (Normal_Username/P@ssw0rd)
+- **Successful view products on homepage** after successful login
+- **Successful logout** after successful login
+- **Successful navigate to different product categories** after successful login
+- **add product to cart** after login
 - **Home page verification** after successful login
 
 #### ❌ Negative Test Cases:
-- Login with **invalid username**
-- Login with **invalid password**
-- Login with **empty username**
-- Login with **empty password**
-- Login with **both fields empty**
+- Login with **invalid Credentials**
 
-#### 🔍 Boundary Test Cases:
-- Login with **extremely long username**
-- Login with **extremely long password**
+#### End to End Test Case:
+- Complete **end-to-end purchase flow**
 
 ### Test Credentials:
-- **Username**: `standard_user`
-- **Password**: `secret_sauce`
-- **URL**: https://www.saucedemo.com/
+- **Username**: `Normal_Username`
+- **Password**: `P@ssw0rd`
+- **URL**: https://www.demoblaze.com/
+
+### API Test Scenarios Covered:
+
+#### ✅ Positive Test Cases:
+- **Get All Users** - Should return user list
+- **Get User by ID** - Should return specific user
+- **Get Users with Limit** - Should return limited results
+- **Create New User** - Should create user successfully
+- **Get User Posts** - Should return user's posts
+- **Update User** - Should update user successfully
+- **Delete User** - Should delete user successfully
+- **Get List of Tags** - Should return tag list
+
+#### ❌ Negative Test Cases:
+- **Get User with Invalid ID** - Should return error
+
+### Test Credentials:
+- **app-id**: `63a804408eb0cb069b57e43a`
+- **URL**: https://dummyapi.io/data/v1
+
 
 ## 🏗 Framework Architecture
 
@@ -105,11 +137,11 @@ The framework uses POM design pattern with two main page classes:
 
 - **LoginPage.java**: Handles all login page interactions
     - Elements: username field, password field, login button, error messages
-    - Methods: enterUsername(), enterPassword(), clickLoginButton(), getErrorMessage()
+    - Methods: enterUsername(), enterPassword(), clickLoginButton(), getWelcomeMessage()
 
 - **HomePage.java**: Handles all home page interactions
-    - Elements: app logo, menu, products
-    - Methods: openMenu(), clickLogout(), getProductNames()
+    - Elements: phonesCategory, laptopsCategory, monitorsCategory
+    - Methods: areProductCategoriesVisible(), areProductsDisplayed(), navigateToCart()
 
 ### Step Definitions
 - **LoginStepDefinitions.java**: Maps Gherkin steps to Java methods
@@ -119,7 +151,7 @@ The framework uses POM design pattern with two main page classes:
 ### Feature Files
 - **login.feature**: Written in Gherkin syntax (English)
     - Background step for common setup
-    - Scenarios tagged with @positive, @negative, @boundary, @smoke
+    - Scenarios tagged with @positive, @negative, @e2e, @smoke
 
 ## 🔧 Configuration
 
